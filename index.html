@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora Digital – Digital Opportunity Intelligence Dashboard</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--fg:#e2e8f0;--mut:#94a3b8;--acc:#38bdf8}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:16px;max-width:1000px;margin:auto}
+h1{font-size:1.4rem;margin:.2rem 0}small,.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.card{background:var(--card);border-radius:10px;padding:12px}.card b{display:block;font-size:1.6rem;color:var(--acc)}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0}.bar span.l{width:150px;font-size:.85rem}.bar i{display:block;height:14px;background:var(--acc);border-radius:3px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}td,th{padding:6px 10px;text-align:left;border-bottom:1px solid #334155;font-size:.85rem}
+</style></head><body>
+<h1>Digital Opportunity Intelligence Dashboard</h1>
+<small>Nexora Digital · aggregate &amp; anonymised metrics only. No business names, contacts or personal data are published here. <span id="upd"></span></small>
+<div class="grid" id="kpis"></div>
+<h3>Pipeline stages</h3><div id="pipe"></div>
+<h3>Qualified opportunities by industry</h3><div id="ind"></div>
+<h3>Most common verified weakness types (aggregate)</h3><div id="weak"></div>
+<h3>Pricing framework (tier ranges across qualified set)</h3><table id="tiers"></table>
+<h3>Financials</h3><div class="grid" id="fin"></div>
+<p class="mut" id="note"></p>
+<script>
+fetch('data/metrics.json?'+Date.now()).then(r=>r.json()).then(m=>{
+ const k=document.getElementById('kpis');
+ [['Discovered',m.kpis.discovered],['Investigated',m.kpis.investigated],['Qualified',m.kpis.qualified],['Verified weaknesses',m.kpis.verified_weaknesses],['Solutions designed',m.kpis.solutions_designed],['Drafts ready',m.kpis.outreach_drafts_ready],['Contacted',m.kpis.contacted],['Won',m.kpis.won]].forEach(([a,b])=>k.innerHTML+=`<div class="card">${a}<b>${b}</b></div>`);
+ const bars=(el,o)=>{const mx=Math.max(1,...Object.values(o));for(const[a,b]of Object.entries(o))document.getElementById(el).innerHTML+=`<div class="bar"><span class="l">${a}</span><i style="width:${b/mx*60}%"></i> ${b}</div>`};
+ bars('pipe',m.pipeline);bars('ind',m.qualified_by_industry);bars('weak',m.weakness_types);
+ document.getElementById('tiers').innerHTML='<tr><th>Tier</th><th>One-time (S$)</th><th>Monthly maint. (S$)</th></tr>'+m.tier_ranges.map(t=>`<tr><td>${t.tier}</td><td>${t.one_time}</td><td>${t.monthly}</td></tr>`).join('');
+ const f=document.getElementById('fin');Object.entries(m.financials).forEach(([a,b])=>f.innerHTML+=`<div class="card">${a}<b>${b}</b></div>`);
+ document.getElementById('upd').textContent='Updated '+m.updated;document.getElementById('note').textContent=m.note;
+}).catch(e=>document.body.insertAdjacentHTML('beforeend','<p>Could not load metrics.json</p>'));
+</script></body></html>
