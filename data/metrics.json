@@ -4,19 +4,19 @@
   "discovered": 38,
   "investigated": 34,
   "qualified": 10,
-  "verified_weaknesses": 32,
-  "solutions_designed": 3,
-  "outreach_drafts_ready": 10,
-  "contacted": 0,
+  "verified_weaknesses": 33,
+  "solutions_designed": 10,
+  "outreach_drafts_ready": 3,
+  "contacted": 7,
   "won": 0
  },
  "pipeline": {
   "Discovered": 38,
   "Researched": 34,
   "Qualified": 10,
-  "Solution designed": 3,
-  "Demo ready": 0,
-  "Contacted": 0,
+  "Solution designed": 10,
+  "Demo ready": 10,
+  "Contacted": 7,
   "Responded": 0,
   "Proposal sent": 0,
   "Won": 0
@@ -26,8 +26,8 @@
   "GP / family clinic": 1,
   "Tuition centre": 2,
   "GP clinic": 1,
-  "TCM / physiotherapy clinic": 1,
-  "Car workshop": 1
+  "Car workshop": 1,
+  "TCM / physiotherapy clinic": 1
  },
  "weakness_types": {
   "Manual booking/confirmation": 10,
