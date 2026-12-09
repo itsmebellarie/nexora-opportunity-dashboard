@@ -2,7 +2,7 @@
  "updated": "9 Dec 2026 SGT",
  "kpis": {
   "discovered": 38,
-  "investigated": 33,
+  "investigated": 34,
   "qualified": 10,
   "verified_weaknesses": 32,
   "solutions_designed": 3,
@@ -12,7 +12,7 @@
  },
  "pipeline": {
   "Discovered": 38,
-  "Researched": 33,
+  "Researched": 34,
   "Qualified": 10,
   "Solution designed": 3,
   "Demo ready": 0,
